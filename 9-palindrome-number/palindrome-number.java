@@ -11,11 +11,6 @@ class Solution {
             x=x/10;
         }
         return rev==temp;
-        // if (rev == temp) {
-        //     return true;
-        // } else {
-        //     return false;
-        // }
     }
     
 }
