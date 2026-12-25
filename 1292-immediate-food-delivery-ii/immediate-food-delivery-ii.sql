@@ -1,11 +1,9 @@
-# Write your MySQL query statemen
-SELECT 
-ROUND(SUM(if(min_order_date=min_customer_pref_delivery_date,1,0)*100)/COUNT(min_order_date),2)
-AS immediate_percentage 
-FROM
-(SELECT delivery_id ,
-customer_id ,
-MIN(order_date) AS min_order_date,
-MIN(customer_pref_delivery_date) AS min_customer_pref_delivery_date
+SELECT
+    ROUND(SUM(IF(order_date=customer_pref_delivery_date, 1, 0))*100/COUNT(DISTINCT customer_id),2)
+    AS immediate_percentage
 FROM Delivery
-GROUP BY customer_id) as new_table 
+WHERE (customer_id ,order_date) IN(
+    SELECT customer_id, MIN(order_date)
+    FROM Delivery
+    GROUP BY customer_id
+);
