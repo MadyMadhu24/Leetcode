@@ -11,6 +11,6 @@ JOIN (
         MIN(event_date) AS first_login
     FROM Activity
     GROUP BY player_id
-) f
+) AS f
 ON a.player_id = f.player_id
 AND DATEDIFF(a.event_date, f.first_login) = 1;
